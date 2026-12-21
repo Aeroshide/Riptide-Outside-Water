@@ -1,36 +1,33 @@
 {
   "schemaVersion": 1,
-  "id": "riptide_outside_water",
+  "id": "${id}",
   "version": "${version}",
-
-  "name": "Riptide Outside Water",
+  "name": "${name}",
   "description": "Lets the player Riptide outside of water",
-  "authors": ["Aeroshide"],
+  "authors": [
+    "Aeroshide"
+  ],
   "contact": {
-    "repo": "https://github.com/Aeroshide/BoostedExperience"
+    "repo": "https://github.com/Aeroshide/Riptide-Outside-Water"
   },
-
   "license": "GPL-3.0",
   "icon": "assets/riptide_outside_water/icon.png",
-
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.aeroshide.riptide_outside_water.Riptide_outside_water"
+      "com.aeroshide.riptide_outside_water.RiptideOutsideWater"
     ],
     "client": [
       "com.aeroshide.riptide_outside_water.RiptideOutsideWaterClient"
     ]
   },
-
   "mixins": [
     "riptide_outside_water.mixins.json"
   ],
-
   "depends": {
-    "fabricloader": ">=${loader_version}",
-    "minecraft": ">=${minecraft_version}",
-    "rose_bush": ">=${roselib_version}",
-    "fabric-networking-api-v1": "*"
+    "fabricloader": ">=0.15.0",
+    "rose_bush": ">=${roseBushVersion}",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}"
   }
 }

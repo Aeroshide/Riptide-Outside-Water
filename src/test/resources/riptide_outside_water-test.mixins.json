@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.aeroshide.riptide_outside_water.test.mixin",
+  "compatibilityLevel": "${java}",
+  "client": [
+    "TestClientTickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
