@@ -1,19 +1,43 @@
 package com.aeroshide.riptide_outside_water;
 
+import com.aeroshide.rose_bush.api.compat.ClientNetworkingCompat;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.loader.impl.util.log.Log;
+
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 
 public class RiptideOutsideWaterClient implements ClientModInitializer {
-    public static boolean clientAllowMod = false;
+    private static volatile boolean clientAllowed = false;
+
+    public static boolean isClientAllowed() {
+        return clientAllowed;
+    }
+
     @Override
     public void onInitializeClient() {
-        ClientPlayNetworking.registerGlobalReceiver(AllowModPayload.ID, (payload, context) -> {
-            context.client().execute(() -> {
-                clientAllowMod = payload.toggle();
-                Riptide_outside_water.LOG.info("toggled AllowMod: " + clientAllowMod + "| Signal was: " + payload.toggle());
-            });
+        ROWGameHandler.setClientAllowedSupplier(new BooleanSupplier() {
+            @Override
+            public boolean getAsBoolean() {
+                return clientAllowed;
+            }
         });
 
+        ClientNetworkingCompat.registerClientReceiver(
+                RiptideOutsideWater.MOD_ID,
+                RiptideOutsideWater.CHANNEL_ALLOW_MOD,
+                new Consumer<byte[]>() {
+                    @Override
+                    public void accept(byte[] data) {
+                        clientAllowed = data != null && data.length > 0 && data[0] != 0;
+                    }
+                }
+        );
+
+        ClientNetworkingCompat.onClientDisconnect(new Runnable() {
+            @Override
+            public void run() {
+                clientAllowed = false;
+            }
+        });
     }
 }
